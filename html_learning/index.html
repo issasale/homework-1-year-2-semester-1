@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>AutoService</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style.css">
+    </head>
+        <body>
+            <header id="top">
+                <h1>AutoService</h1>
+                <p>Car repair and maintenance</p>
+                    <nav>
+                        <a href="#services">Services</a>
+                        <a href="#prices">Prices</a>
+                        <a href="#booking">Booking</a>
+                        <a href="#contact">Contact</a>
+                        <a href="#login">Login</a>
+                    </nav>
+            </header>
+        <main>
+            <section>
+                <h2>Our Workshop</h2>
+
+                <img
+                    src="workshop.png"
+                    alt="car inside a repair workship"
+                    width="500"
+                    >
+            </section>
+
+
+            <section id="services">
+
+              <h2>Our Services</h2>
+
+                  <p>We offer oil changes and car diagnostics</p>
+
+                      <article>
+                          <h3>Oil Change</h3>
+                          <p>Engine oil and oil filter replacement.</p>
+                      </article>
+
+                      <article>
+                          <h3>Car Diagnostics</h3>
+                          <p>Inspection to identify problems with your car.</p>
+                      </article>
+
+                      <article>
+                          <h3>Brake Service</h3>
+                          <p>Inspection and maintenance of the braking system.</p>
+                      </article>
+
+                      <article>
+                          <h3>Replacement of worn or damaged tires</h3>
+                          <p>We replace worn or damaged tires with new ones</p>
+                      </article>
+
+          </section>
+
+          <section>
+              <h2>why you chose US?</h2>
+
+              <ul>
+                  <li>Clear service descriptions.</li>
+                  <li>Convenient booking requests.</li>
+                  <li>Cost confirmation before repairs.</li>
+                  <li>Friendly customer support.</li>
+              </ul>
+          </section>
+
+            <section>
+                <h2>How It Works</h2>
+
+                <ol>
+                    <li>Choose a service.</li>
+                    <li>Enter your contact and car details.</li>
+                    <li>Describe the problem.</li>
+                    <li>Wait for confirmation.</li>
+                </ol>
+
+                <p>This is a demonstration. Online booking is not available yet.</p>
+            </section>
+
+            <section id="prices">
+                <h2>Service Prices</h2>
+
+                    <table>
+                        <caption>Example starting prices in rubles</caption>
+
+                        <thead>
+                        <tr>
+                            <th scope="col">Service</th>
+                            <th scope="col">Starting Price</th>
+                        </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Oil Change</td>
+                                <td>1,000 RUB</td>
+                            </tr>
+
+                        <tr>
+                            <td>Car Diagnostics</td>
+                            <td>1,500 RUB</td>
+                        </tr>
+
+                        <tr>
+                            <td>Brake Service</td>
+                            <td>2,000 RUB</td>
+                        </tr>
+
+                        <tr>
+                            <td>Tire Replacement</td>
+                            <td>2500 RUB</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <p>Demonstration prices. The final cost depends on the vehicle and required work.</p>
+
+            </section>
+
+            <section id="booking">
+                <h2>Service request</h2>
+
+                <form>
+                    <p>
+                        <label for="full-name">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="full-name"
+                            name="fullName"
+                            placeholder="Enter your name"
+                            required
+                            >
+                    </p>
+                    <p>
+                        <label for="email">Email</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Example@example.com"
+                            required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="phone-number">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone-number"
+                            name="phone-number"
+                            placeholder="+7*********"
+                            required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="car">Car Brand and Model</label>
+
+                        <input
+                                type="text"
+                                id="car"
+                                name="car"
+                                placeholder="Lada Granta"
+                                required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="preferred-date">Preferred Date</label>
+
+                        <input
+                                type="date"
+                                id="preferred-date"
+                                name="preferredDate"
+                                required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="service">Service</label>
+
+                        <select id="service" name="service" required>
+                            <option value="">Choose a service</option>
+                            <option value="oil-change">Oil Change</option>
+                            <option value="diagnostics">Car Diagnostics</option>
+                            <option value="brake-service">Brake Service</option>
+                            <option value="tire-replacement">Tire Replacement</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="problem">Problem Description</label>
+
+                        <textarea
+                                id="problem"
+                                name="problem"
+                                rows="5"
+                                maxlength="2000"
+                                placeholder="Describe the problem with your car"
+                                required
+                        ></textarea>
+                    </p>
+
+                        <button  type="button"  disabled>
+                            Send Request - Demo
+                        </button>
+                </form>
+
+                <p>This is a student project . Requests are not sent yet .</p>
+            </section>
+
+
+            <section id="login">
+                <h2>Customer Login</h2>
+
+                <form>
+                    <p>
+                        <label for="username">Username</label>
+
+                        <input
+                                type="text"
+                                id="username"
+                                name="username"
+                                required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="password">Password</label>
+
+                        <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                required
+                        >
+                    </p>
+
+                    <input
+                            type="submit"
+                            value="Log In"
+                            disabled
+                    >
+                </form>
+            </section>
+
+
+
+            <section id="contact" class="contact-card">
+                <h2>Contact US</h2>
+
+            <p>Contact us for more information about our services.</p>
+
+            <address>
+                <p>location : Kazan</p>
+
+                <p>
+                    Email :
+                    <a href="mailto:autoservice@example.com">
+                        autoservice@example.com
+                    </a>
+                </p>
+            </address>
+            <p>Working Hours: Monday–Saturday, 09:00–18:00.</p>
+            <p>Contact details are for demonstration only.</p>
+            </section>
+
+
+        </main>
+            <footer>
+                <p>&copy; 2026 AutoService. Student project.</p>
+                <a href="#top">Back to Top</a>
+            </footer>
+        </body>
+</html>
