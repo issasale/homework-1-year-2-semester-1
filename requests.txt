@@ -1,0 +1,64 @@
+
+# PRODUCTS
+
+curl.exe -i http://localhost:8080/api/products
+
+curl.exe -i -X POST -d "name=MacBook Pro" http://localhost:8080/api/products
+
+
+# USERS
+
+curl.exe -i "http://localhost:8080/api/users?id=1"
+
+curl.exe -i -X PUT -d "name=Ivan" -d "email=ivan@test.com" "http://localhost:8080/api/users?id=1"
+
+curl.exe -i -X PATCH -d "status=blocked" "http://localhost:8080/api/users?id=1"
+
+curl.exe -i "http://localhost:8080/api/users?id=1"
+
+
+# CART
+
+curl.exe -i -X POST -d "productId=1" http://localhost:8080/api/cart
+
+curl.exe -i -X POST -d "productId=5" http://localhost:8080/api/cart
+
+curl.exe -i http://localhost:8080/api/cart
+
+curl.exe -i -X DELETE "http://localhost:8080/api/cart?productId=5"
+
+
+# ORDERS
+
+curl.exe -i -X POST http://localhost:8080/api/orders
+
+curl.exe -i http://localhost:8080/api/orders
+
+curl.exe -i http://localhost:8080/api/cart
+
+
+# REVIEWS
+
+curl.exe -i -X POST -d "productId=1" -d "text=Excellent product" http://localhost:8080/api/reviews
+
+curl.exe -i -X DELETE "http://localhost:8080/api/reviews?id=1"
+
+
+# ADMIN
+
+curl.exe -i http://localhost:8080/api/admin/stats
+
+curl.exe -i -H "Admin-Token: wrong-key" http://localhost:8080/api/admin/stats
+
+curl.exe -i -H "Admin-Token: super-secret-key" http://localhost:8080/api/admin/stats
+
+
+# INVALID REQUESTS
+
+curl.exe -i -X POST http://localhost:8080/api/products
+
+curl.exe -i "http://localhost:8080/api/users?id=999"
+
+curl.exe -i -X POST -d "productId=999" http://localhost:8080/api/cart
+
+curl.exe -i -X POST http://localhost:8080/api/orders
