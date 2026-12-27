@@ -1,0 +1,10 @@
+curl.exe -i http://localhost:8080/api/products
+curl.exe -i -H "Accept: text/html" http://localhost:8080/api/products
+curl.exe -i -c cookies.txt -d "login=alex&password=secret" http://localhost:8080/login
+curl.exe -i -b cookies.txt -d "productId=1" http://localhost:8080/api/cart
+curl.exe -i -b cookies.txt http://localhost:8080/api/cart
+curl.exe -i -b cookies.txt -X POST http://localhost:8080/api/orders
+curl.exe -i -b cookies.txt http://localhost:8080/api/orders
+curl.exe -i -b cookies.txt -d "productId=1&text=Good&rating=5" http://localhost:8080/api/reviews
+curl.exe -i -c admin-cookies.txt -d "login=admin&password=secret" http://localhost:8080/login
+curl.exe -i -b admin-cookies.txt http://localhost:8080/api/admin/stats

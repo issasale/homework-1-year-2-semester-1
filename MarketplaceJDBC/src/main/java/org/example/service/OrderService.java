@@ -1,0 +1,7 @@
+package org.example.service;
+import java.util.*; import java.sql.*; import org.example.db.Db;
+public class OrderService {
+ public record Order(int id,List<Integer> products){} record Item(int id,int quantity,java.math.BigDecimal price,int stock){}
+ public static List<Order> all(int user){return Db.query("SELECT id FROM orders WHERE user_id=? ORDER BY id",r->r.getInt(1),user).stream().map(id->new Order(id,Db.query("SELECT product_id FROM order_items CROSS JOIN LATERAL generate_series(1,quantity) WHERE order_id=?",r->r.getInt(1),id))).toList();}
+ public static Order create(int user){return Db.transaction(c->{Db.query(c,"SELECT id FROM users WHERE id=? FOR UPDATE",r->r.getInt(1),user);var items=Db.query(c,"SELECT p.id,ci.quantity,p.price,p.stock FROM cart_items ci JOIN products p ON p.id=ci.product_id WHERE ci.user_id=? ORDER BY p.id FOR UPDATE OF p,ci",r->new Item(r.getInt(1),r.getInt(2),r.getBigDecimal(3),r.getInt(4)),user);if(items.isEmpty())return null;int id=Db.insert(c,"INSERT INTO orders(user_id) VALUES (?)",user);List<Integer> products=new ArrayList<>();for(var item:items){if(Db.update(c,"UPDATE products SET stock=stock-? WHERE id=? AND stock>=?",item.quantity(),item.id(),item.quantity())!=1)throw new IllegalArgumentException("Insufficient stock");Db.update(c,"INSERT INTO order_items(order_id,product_id,quantity,price) VALUES (?,?,?,?)",id,item.id(),item.quantity(),item.price());for(int i=0;i<item.quantity();i++)products.add(item.id());}Db.update(c,"DELETE FROM cart_items WHERE user_id=?",user);return new Order(id,products);});}
+}
